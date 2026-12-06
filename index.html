@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Cuối Học Kì I - Tin Học Lớp 7</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #0ea5e9;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --success-bg: #dcfce7;
+            --success-border: #22c55e;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #ef4444;
+            --error-text: #b91c1c;
+            --excel-header: #e2e8f0;
+            --excel-border: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                order: -1;
+                position: static !important;
+            }
+        }
+
+        /* Section Titles */
+        .section-banner {
+            background: #eff6ff;
+            border-left: 5px solid var(--primary);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin: 2rem 0 1rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .section-banner:first-child {
+            margin-top: 0;
+        }
+
+        .section-banner h2 {
+            color: #1e3a8a;
+            font-size: 1.25rem;
+        }
+
+        .section-banner p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Question Card */
+        .q-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.15s ease;
+            scroll-margin-top: 100px;
+        }
+
+        .q-header {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .q-num {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.15rem 0.6rem;
+            border-radius: 6px;
+            margin-right: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Excel Table Styling */
+        .excel-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-radius: 6px;
+            border: 1px solid var(--excel-border);
+        }
+
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Consolas', 'Courier New', monospace, sans-serif;
+            font-size: 0.95rem;
+            background: white;
+        }
+
+        .excel-table th, .excel-table td {
+            border: 1px solid var(--excel-border);
+            padding: 0.45rem 0.75rem;
+            text-align: left;
+        }
+
+        .excel-table th {
+            background-color: var(--excel-header);
+            color: #334155;
+            font-weight: 700;
+            text-align: center;
+            user-select: none;
+        }
+
+        .excel-table td.row-num {
+            background-color: var(--excel-header);
+            color: #334155;
+            font-weight: 700;
+            text-align: center;
+            width: 40px;
+            user-select: none;
+        }
+
+        /* MCQ Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .option-label:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 0.25rem;
+            accent-color: var(--primary);
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        /* True/False Table */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+        }
+
+        .tf-table th, .tf-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+        }
+
+        .tf-table th {
+            background: #f1f5f9;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .tf-table td.center {
+            text-align: center;
+            width: 75px;
+        }
+
+        .tf-table input[type="radio"] {
+            transform: scale(1.25);
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        /* Essay Styling */
+        .essay-sub {
+            margin-top: 1rem;
+        }
+
+        .essay-sub label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #334155;
+        }
+
+        .essay-input {
+            width: 100%;
+            min-height: 85px;
+            padding: 0.75rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        .essay-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Feedback States */
+        .correct-item {
+            background-color: var(--success-bg) !important;
+            border-color: var(--success-border) !important;
+            color: var(--success-text) !important;
+        }
+
+        .wrong-item {
+            background-color: var(--error-bg) !important;
+            border-color: var(--error-border) !important;
+            color: var(--error-text) !important;
+        }
+
+        .explanation-box {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            font-size: 0.92rem;
+            color: #14532d;
+            display: none;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 95px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .sidebar h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin: 0.75rem 0 0.4rem 0;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.35rem;
+        }
+
+        .nav-btn {
+            padding: 0.35rem 0;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 5px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            color: #475569;
+            transition: all 0.15s;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .nav-btn.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .nav-btn.nav-correct {
+            background: #22c55e !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+
+        .nav-btn.nav-wrong {
+            background: #ef4444 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+
+        /* Action Buttons */
+        .action-bar {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #15803d;
+        }
+
+        .btn-reset {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Score Summary Modal/Banner */
+        #score-panel {
+            display: none;
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        #score-panel h2 {
+            color: #065f46;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-details {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+            font-weight: 600;
+        }
+
+        .score-badge {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            color: #0f172a;
+        }
+
+        .bottom-actions {
+            margin: 2rem 0 3rem 0;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .bottom-actions .btn {
+            max-width: 280px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Đề Cương Ôn Tập Kiểm Tra Cuối Học Kì I</h1>
+    <p>Môn: Tin học – Lớp 7 (Năm học 2026 – 2027) | Tự động trộn đề & xáo đáp án mỗi lượt làm</p>
+</header>
+
+<div class="container">
+    <main id="quiz-main">
+        <div id="score-panel">
+            <h2>🎉 KẾT QUẢ BÀI LÀM CỦA EM</h2>
+            <div class="score-details" id="score-details"></div>
+            <p style="margin-top: 0.75rem; font-size: 0.9rem; color: #047857;">
+                Hãy kéo xuống xem chi tiết câu đúng/sai và đối chiếu đáp án chuẩn phần Tự luận bên dưới nhé!
+            </p>
+        </div>
+
+        <div id="quiz-content"></div>
+
+        <div class="bottom-actions">
+            <button class="btn btn-submit" id="btn-submit-bottom" onclick="submitQuiz()">✅ Nộp Bài & Chấm Điểm</button>
+            <button class="btn btn-reset" onclick="resetAndShuffle()">🔄 Trộn Đề & Làm Lại</button>
+        </div>
+    </main>
+
+    <aside class="sidebar">
+        <h3>📋 Bảng Theo Dõi Câu Hỏi</h3>
+        <div class="nav-group-title">Phần I: Trắc nghiệm (30 câu)</div>
+        <div class="nav-grid" id="nav-part1"></div>
+
+        <div class="nav-group-title">Phần II: Đúng / Sai (8 câu)</div>
+        <div class="nav-grid" id="nav-part2"></div>
+
+        <div class="nav-group-title">Phần III: Tự luận (5 câu)</div>
+        <div class="nav-grid" id="nav-part3"></div>
+
+        <div class="action-bar">
+            <button class="btn btn-submit" id="btn-submit-side" onclick="submitQuiz()">✅ Nộp Bài & Chấm Điểm</button>
+            <button class="btn btn-reset" onclick="resetAndShuffle()">🔄 Trộn Đề & Làm Lại</button>
+        </div>
+    </aside>
+</div>
+
+<script>
+    // =========================================================================
+    // DỮ LIỆU GỐC 100% TỪ ĐỀ CƯƠNG (KHÔNG THÊM BỚT, KHÔNG SỬA ĐỔI NỘI DUNG)
+    // =========================================================================
+
+    const RAW_PART_1 = [
+        {
+            id: "p1_1",
+            q: "Thiết bị nào dưới đây có chức năng thu nhận thông tin dạng âm thanh từ bên ngoài để đưa vào máy tính xử lí?",
+            options: ["Tai nghe không dây.", "Loa ngoài đa năng.", "Micro thu âm rời.", "Máy in phun màu."],
+            ans: 2,
+            exp: "Micro là thiết bị vào dùng để thu nhận âm thanh từ bên ngoài đưa vào máy tính."
+        },
+        {
+            id: "p1_2",
+            q: "Thiết bị nào sau đây vừa là thiết bị vào vừa là thiết bị ra?",
+            options: ["Chuột.", "Máy in.", "Màn hình cảm ứng.", "Loa."],
+            ans: 2,
+            exp: "Màn hình cảm ứng vừa hiển thị thông tin (thiết bị ra) vừa tiếp nhận thao tác chạm điều khiển (thiết bị vào)."
+        },
+        {
+            id: "p1_3",
+            q: "Máy quét dùng để làm việc nào sau đây?",
+            options: ["Phát âm thanh ra ngoài.", "In văn bản ra giấy.", "Hiển thị hình ảnh cho người xem.", "Đưa hình ảnh trên giấy vào máy tính."],
+            ans: 3,
+            exp: "Máy quét (Scanner) chuyển hình ảnh/tài liệu trên giấy thành dữ liệu số đưa vào máy tính."
+        },
+        {
+            id: "p1_4",
+            q: "Thao tác sử dụng máy tính nào sau đây dễ gây hỏng hóc phần cứng hoặc làm mất dữ liệu đang xử lí?",
+            options: [
+                "Nhấn nút Shut down trên bảng chọn Start để tắt máy tính.",
+                "Rút trực tiếp dây nguồn điện khi máy tính đang hoạt động.",
+                "Đóng tất cả các chương trình ứng dụng trước khi tắt máy.",
+                "Sử dụng khăn mềm và khô để lau sạch bụi trên màn hình."
+            ],
+            ans: 1,
+            exp: "Ngắt điện đột ngột khi máy đang chạy dễ làm hỏng ổ cứng, linh kiện và mất dữ liệu chưa kịp lưu."
+        },
+        {
+            id: "p1_5",
+            q: "Việc làm nào sau đây giúp sử dụng máy tính đúng cách, an toàn?",
+            options: ["Vừa ăn uống vừa gõ bàn phím.", "Lau bàn phím bằng khăn ướt sũng nước.", "Thoát phần mềm, tắt máy đúng quy trình.", "Kéo mạnh dây chuột khi dây bị vướng."],
+            ans: 2,
+            exp: "Thoát phần mềm và chọn Shut down đúng quy trình giúp bảo vệ hệ điều hành và phần cứng."
+        },
+        {
+            id: "p1_6",
+            q: "Phần mềm nào sau đây là phần mềm ứng dụng?",
+            options: ["Microsoft Word.", "Windows 11.", "Ubuntu Linux.", "Android 14."],
+            ans: 0,
+            exp: "Microsoft Word là phần mềm soạn thảo văn bản (phần mềm ứng dụng); các lựa chọn còn lại là hệ điều hành."
+        },
+        {
+            id: "p1_7",
+            q: "Phần mềm nào sau đây là hệ điều hành?",
+            options: ["Paint.", "Google Chrome.", "Microsoft Excel.", "Windows 11."],
+            ans: 3,
+            exp: "Windows 11 là hệ điều hành; Paint, Chrome và Excel là các phần mềm ứng dụng."
+        },
+        {
+            id: "p1_8",
+            q: "Phát biểu nào sau đây giải thích đúng vai trò của hệ điều hành đối với hoạt động của một máy tính?",
+            options: [
+                "Điều khiển các thiết bị phần cứng và quản lí việc thực hiện các phần mềm ứng dụng.",
+                "Chuyên dùng để thiết kế đồ họa, chỉnh sửa hình ảnh và biên tập các đoạn phim ngắn.",
+                "Hỗ trợ người dùng thực hiện các phép tính phức tạp và vẽ biểu đồ thống kê số liệu.",
+                "Giúp người dùng truy cập vào các trang mạng xã hội để nhắn tin và chia sẻ hình ảnh."
+            ],
+            ans: 0,
+            exp: "Hệ điều hành đóng vai trò trung gian điều khiển phần cứng và quản lí các phần mềm ứng dụng."
+        },
+        {
+            id: "p1_9",
+            q: "Tệp nào sau đây là tệp hình ảnh?",
+            options: ["diem.xlsx", "baocao.docx", "baihat.mp3", "anhlop.jpg"],
+            ans: 3,
+            exp: "Phần mở rộng .jpg là định dạng tệp hình ảnh (.xlsx là bảng tính, .docx là văn bản, .mp3 là âm thanh)."
+        },
+        {
+            id: "p1_10",
+            q: "Khi cài đặt một phần mềm (như phần mềm luyện gõ phím hoặc trò chơi) vào máy tính, các tệp chương trình của phần mềm đó được xem là gì?",
+            options: [
+                "Một thiết bị phần cứng gắn bên trong thân máy tính.",
+                "Một loại dữ liệu và được lưu trữ ở trong máy tính.",
+                "Một cổng kết nối dùng để truyền tín hiệu âm thanh.",
+                "Một linh kiện điện tử dùng để kết nối mạng Internet."
+            ],
+            ans: 1,
+            exp: "Phần mềm cũng được lưu trữ dưới dạng các tệp dữ liệu trên bộ nhớ ngoài của máy tính."
+        },
+        {
+            id: "p1_11",
+            q: "Biện pháp nào sau đây giúp bảo vệ dữ liệu quan trọng trên máy tính tránh bị mất mát khi ổ cứng gặp sự cố?",
+            options: [
+                "Thay đổi hình nền màn hình làm việc thường xuyên.",
+                "Sao lưu dữ liệu định kì sang ổ cứng ngoài hoặc đám mây.",
+                "Tăng độ sáng màn hình lên mức tối đa khi làm việc.",
+                "Xóa bỏ toàn bộ các thư mục chứa tệp tin tạm thời."
+            ],
+            ans: 1,
+            exp: "Sao lưu (backup) dự phòng sang thiết bị lưu trữ ngoài hoặc đám mây giúp khôi phục dữ liệu khi ổ cứng hỏng."
+        },
+        {
+            id: "p1_12",
+            q: "Biện pháp nào sau đây giúp bảo vệ dữ liệu khỏi virus?",
+            options: ["Dùng chung USB với người lạ.", "Mở tệp lạ được gửi kèm qua thư.", "Cài và cập nhật phần mềm diệt virus.", "Tắt tường lửa của máy tính."],
+            ans: 2,
+            exp: "Cài đặt và thường xuyên cập nhật phần mềm diệt virus giúp phát hiện và ngăn chặn mã độc."
+        },
+        {
+            id: "p1_13",
+            q: "Mật khẩu nào sau đây là mật khẩu mạnh? (Đây chỉ là ví dụ minh hoạ, em không dùng mật khẩu thật của mình để làm bài.)",
+            options: ["123456", "Lan2012", "matkhau", "T!nh0c#7a9"],
+            ans: 3,
+            exp: "T!nh0c#7a9 có độ dài từ 8 kí tự trở lên, kết hợp chữ hoa, chữ thường, chữ số và kí tự đặc biệt."
+        },
+        {
+            id: "p1_14",
+            q: "Kênh nào sau đây phù hợp để gửi bài tập kèm tệp cho thầy cô?",
+            options: ["Cuộc gọi điện thoại.", "Tin nhắn SMS.", "Bảng tin của trường.", "Thư điện tử."],
+            ans: 3,
+            exp: "Thư điện tử (Email) cho phép đính kèm tệp tin và trao đổi học tập lịch sự, chính xác."
+        },
+        {
+            id: "p1_15",
+            q: "Chức năng cơ bản nào dưới đây đặc trưng cho các trang mạng xã hội phổ biến hiện nay như Facebook hay Zalo?",
+            options: [
+                "Tự động sửa chữa các lỗi hư hỏng linh kiện phần cứng.",
+                "Kết nối bạn bè, chia sẻ thông tin và thảo luận trực tuyến.",
+                "Biên dịch mã nguồn chương trình sang ngôn ngữ máy tính.",
+                "Quét dọn các tệp tin rác để giải phóng dung lượng ổ đĩa."
+            ],
+            ans: 1,
+            exp: "Mạng xã hội dùng để kết nối cộng đồng, chia sẻ thông tin và giao lưu trực tuyến."
+        },
+        {
+            id: "p1_16",
+            q: "Phương án nào sau đây gồm các mạng xã hội?",
+            options: ["Paint, Scratch, GeoGebra.", "Facebook, TikTok, Instagram.", "Windows, Linux, macOS.", "Word, Excel, PowerPoint."],
+            ans: 1,
+            exp: "Facebook, TikTok, Instagram đều là các nền tảng mạng xã hội phổ biến."
+        },
+        {
+            id: "p1_17",
+            q: "Khi dùng mạng xã hội, việc làm nào sau đây giữ an toàn cho tài khoản?",
+            options: [
+                "Đăng số điện thoại ở chế độ công khai.",
+                "Đăng nhập ở máy công cộng rồi để nguyên.",
+                "Đặt mật khẩu mạnh, không cho ai biết.",
+                "Nhận lời kết bạn với người lạ."
+            ],
+            ans: 2,
+            exp: "Giữ bí mật mật khẩu mạnh giúp ngăn chặn người khác chiếm đoạt tài khoản."
+        },
+        {
+            id: "p1_18",
+            q: "Đâu là một trong những tác hại phổ biến của bệnh nghiện Internet đối với học sinh?",
+            options: [
+                "Lãng phí thời gian, sao nhãng việc học tập và giao tiếp trực tiếp.",
+                "Nâng cao kĩ năng tìm kiếm tài liệu và giải quyết các bài tập khó.",
+                "Cải thiện khả năng ghi nhớ kiến thức và rèn luyện tư duy logic.",
+                "Mở rộng mối quan hệ bạn bè lành mạnh trong môi trường học đường."
+            ],
+            ans: 0,
+            exp: "Nghiện Internet làm mất thời gian, giảm kết quả học tập và hạn chế giao tiếp thực tế."
+        },
+        {
+            id: "p1_19",
+            q: "Biểu hiện nào sau đây là dấu hiệu của nghiện Internet?",
+            options: [
+                "Đọc tin tức khoảng 15 phút mỗi ngày.",
+                "Gọi video cho ông bà vào cuối tuần.",
+                "Dùng mạng để tra cứu bài học.",
+                "Bỏ ăn, mất ngủ để chơi game trực tuyến."
+            ],
+            ans: 3,
+            exp: "Bỏ ăn, mất ngủ vì chơi game trực tuyến là biểu hiện điển hình của nghiện Internet."
+        },
+        {
+            id: "p1_20",
+            q: "Hành vi nào dưới đây bị xem là truy cập không hợp lệ vào các nguồn thông tin và kênh truyền thông trên mạng?",
+            options: [
+                "Đăng nhập vào tài khoản cá nhân của mình để đọc tin tức.",
+                "Truy cập vào trang web của trường học để xem thời khóa biểu.",
+                "Tự ý dò mật khẩu để đăng nhập vào hộp thư của người khác.",
+                "Tải về các tài liệu học tập miễn phí được chia sẻ công khai."
+            ],
+            ans: 2,
+            exp: "Tự ý dò mật khẩu để vào tài khoản của người khác là hành vi xâm nhập trái phép."
+        },
+        {
+            id: "p1_21",
+            q: "Khi bị một bạn nhắn tin đe doạ trên mạng, em nên làm theo cách nào sau đây?",
+            options: [
+                "Giữ lại tin nhắn, báo bố mẹ, thầy cô.",
+                "Im lặng, không cho ai biết.",
+                "Xoá ngay tài khoản của mình.",
+                "Nhắn tin đe doạ lại bạn đó."
+            ],
+            ans: 0,
+            exp: "Lưu giữ bằng chứng và báo ngay cho người lớn đáng tin cậy (bố mẹ, thầy cô) là cách xử lí đúng đắn."
+        },
+        {
+            id: "p1_22",
+            q: "Phần mềm nào sau đây là phần mềm bảng tính?",
+            options: ["Microsoft PowerPoint.", "Microsoft Word.", "Paint.", "Microsoft Excel."],
+            ans: 3,
+            exp: "Microsoft Excel là phần mềm bảng tính."
+        },
+        {
+            id: "p1_23",
+            q: "Khi em nháy chuột chọn ô C5, thành phần nào sau đây trên giao diện phần mềm bảng tính hiển thị C5?",
+            options: ["Hộp địa chỉ.", "Thanh công thức.", "Thanh trạng thái.", "Thanh tiêu đề."],
+            ans: 0,
+            exp: "Hộp địa chỉ (Name Box) hiển thị địa chỉ của ô tính đang được chọn."
+        },
+        {
+            id: "p1_24",
+            q: "Khối A1:C3 gồm bao nhiêu ô tính?",
+            options: ["6 ô.", "9 ô.", "3 ô.", "12 ô."],
+            ans: 1,
+            exp: "Khối A1:C3 trải dài 3 cột (A, B, C) và 3 hàng (1, 2, 3) nên có 3 × 3 = 9 ô."
+        },
+        {
+            id: "p1_25",
+            q: "Khi nhập dữ liệu “Lớp 7A” vào một ô tính, dữ liệu được căn mặc định theo cách nào sau đây?",
+            options: ["Thẳng lề trái của ô.", "Đều hai bên ô.", "Thẳng lề phải của ô.", "Giữa ô."],
+            ans: 0,
+            exp: "Dữ liệu kiểu kí tự (văn bản) được tự động căn thẳng lề trái của ô tính."
+        },
+        {
+            id: "p1_26",
+            q: "Khi sao chép công thức =B2+C2 từ ô D2 xuống ô D5, công thức tại ô D5 sẽ tự động điều chỉnh thành:",
+            options: ["=B5+C5.", "=B2+C2.", "=E2+F2.", "=B3+C3."],
+            ans: 0,
+            exp: "Sao chép xuống 3 hàng (từ hàng 2 xuống hàng 5) nên địa chỉ hàng trong công thức tăng thêm 3 thành =B5+C5."
+        },
+        {
+            id: "p1_27",
+            q: "Ô C2 chứa công thức =A2+B2. Khi em sửa số trong ô A2, điều nào sau đây xảy ra?",
+            options: [
+                "Ô C2 báo lỗi, phải gõ lại.",
+                "Ô C2 giữ nguyên kết quả cũ.",
+                "Công thức trong ô C2 bị xoá.",
+                "Ô C2 tự động tính lại kết quả."
+            ],
+            ans: 3,
+            exp: "Khi dùng địa chỉ ô trong công thức, phần mềm tự động cập nhật lại kết quả khi giá trị ô tham chiếu thay đổi."
+        },
+        {
+            id: "p1_28",
+            q: "Công thức nào sau đây được viết đúng trong bảng tính?",
+            options: ["A1+B1", "A1=B1+", "=A1+B1", "A1+B1="],
+            ans: 2,
+            exp: "Công thức trong bảng tính bắt buộc phải bắt đầu bằng dấu bằng (=)."
+        },
+        {
+            id: "p1_29",
+            q: "Hàm nào sau đây dùng để tìm giá trị nhỏ nhất trong vùng dữ liệu?",
+            options: ["MAX.", "MIN.", "SUM.", "COUNT."],
+            ans: 1,
+            exp: "Hàm MIN dùng để xác định giá trị nhỏ nhất."
+        },
+        {
+            id: "p1_30",
+            q: "Các ô A1, A2, A3 lần lượt chứa 5, “x”, 7. Công thức =SUM(A1:A3) cho kết quả nào sau đây?",
+            options: ["Báo lỗi.", "3.", "12.", "2."],
+            ans: 2,
+            exp: "Hàm SUM bỏ qua các ô chứa dữ liệu văn bản (“x”) và chỉ cộng các giá trị số: 5 + 7 = 12."
+        }
+    ];
+
+    const RAW_PART_2 = [
+        {
+            id: "p2_1",
+            stem: "Trong nhóm trò chuyện chung của lớp trên mạng xã hội, một số bạn chia sẻ đường dẫn tới một trang web chuyên đăng tin đồn thất thiệt, bôi nhọ danh dự của học sinh trường khác và rủ nhau vào bình luận công kích. Hãy đánh giá tính đúng sai của các nhận định sau:",
+            table: null,
+            items: [
+                { label: "a)", text: "Khi vô tình truy cập nhầm trang web có nội dung xấu, người dùng nên lập tức thoát ra và đóng trình duyệt.", ans: true },
+                { label: "b)", text: "Việc lan truyền các thông tin sai sự thật, xúc phạm người khác trên mạng là hành vi ứng xử thiếu văn hóa.", ans: true },
+                { label: "c)", text: "Giao tiếp có văn hóa trên mạng giúp bảo vệ danh dự cá nhân nhưng không làm giảm được các rủi ro bị lừa đảo.", ans: false },
+                { label: "d)", text: "Học sinh trong lớp nên khuyên các bạn dừng việc bình luận công kích và báo cho giáo viên chủ nhiệm biết sự việc.", ans: true }
+            ],
+            exp: "a) Đúng. b) Đúng. c) Sai (giao tiếp có văn hóa, tỉnh táo giúp hạn chế tương tác xấu và giảm rủi ro bị lừa đảo). d) Đúng."
+        },
+        {
+            id: "p2_2",
+            stem: "Phúc học lớp 7A, thường chơi game trực tuyến đến khuya nên sáng hay buồn ngủ trong lớp. Gần đây, một người lạ quen trong trò chơi nhắn tin xin ảnh, địa chỉ nhà của Phúc và hẹn gặp riêng. Em hãy xét tính đúng sai của các nhận định sau:",
+            table: null,
+            items: [
+                { label: "a)", text: "Chơi game đến khuya nhiều ngày liền gây hại cho sức khoẻ và việc học của Phúc.", ans: true },
+                { label: "b)", text: "Nghiện Internet chỉ xảy ra ở người lớn, không xảy ra ở học sinh như Phúc.", ans: false },
+                { label: "c)", text: "Ảnh và địa chỉ nhà là những thông tin kẻ xấu lợi dụng được để làm hại Phúc.", ans: true },
+                { label: "d)", text: "Phúc nhận lời gặp riêng người lạ mà không báo cho bố mẹ là cách ứng xử an toàn.", ans: false }
+            ],
+            exp: "a) Đúng. b) Sai (học sinh rất dễ mắc nghiện Internet/game). c) Đúng. d) Sai (gặp riêng người lạ quen qua mạng mà không báo gia đình là cực kì nguy hiểm)."
+        },
+        {
+            id: "p2_3",
+            stem: "Bạn Minh tạo một trang tính mới trên phần mềm bảng tính để lập danh sách các thành viên trong câu lạc bộ Tin học của trường. Quan sát quá trình thao tác với giao diện và nhập dữ liệu của Minh. Em hãy xét tính đúng sai của các nhận định sau:",
+            table: null,
+            items: [
+                { label: "a)", text: "Giao của một hàng và một cột trên trang tính tạo thành một ô tính có địa chỉ xác định (ví dụ ô B4).", ans: true },
+                { label: "b)", text: "Vùng dữ liệu gồm các ô liền kề nhau tạo thành hình chữ nhật được kí hiệu bằng địa chỉ ô góc trên bên phải và ô góc dưới bên trái.", ans: false },
+                { label: "c)", text: "Khi Minh nhập số điện thoại 0912345678 vào ô C4 (không có dấu nháy đơn phía trước), phần mềm tự động hiểu là dữ liệu số và bỏ mất số 0 ở đầu.", ans: true },
+                { label: "d)", text: "Để căn giữa dữ liệu trong cột STT cho đẹp mắt, Minh chọn vùng dữ liệu cột STT rồi nháy chọn nút lệnh Center (căn giữa).", ans: true }
+            ],
+            exp: "a) Đúng. b) Sai (vùng dữ liệu được kí hiệu bằng địa chỉ ô góc trên bên TRÁI và ô góc dưới bên PHẢI, ví dụ A1:C5). c) Đúng. d) Đúng."
+        },
+        {
+            id: "p2_4",
+            stem: "Lan ghi số tiền quỹ lớp của các tổ vào trang tính như bảng dưới đây; ô B3 đang hiện #####. Em hãy xét tính đúng sai của các nhận định sau:",
+            table: {
+                cols: ["A", "B"],
+                rows: [
+                    ["1", "Tổ", "Số tiền (đồng)"],
+                    ["2", "Tổ 1", "450000"],
+                    ["3", "Tổ 2", "#####"],
+                    ["4", "Tổ 3", "500000"],
+                    ["5", "Tổ 4", "420000"]
+                ]
+            },
+            items: [
+                { label: "a)", text: "Vùng A1:B5 trong trang tính của Lan gồm 10 ô tính.", ans: true },
+                { label: "b)", text: "Khi Lan chọn ô B4, hộp địa chỉ hiển thị 500000.", ans: false },
+                { label: "c)", text: "Các số trong cột B được phần mềm tự động căn thẳng lề trái của ô.", ans: false },
+                { label: "d)", text: "Lan tăng độ rộng của cột B thì ô B3 hiện đầy đủ số thay cho #####.", ans: true }
+            ],
+            exp: "a) Đúng (2 cột × 5 hàng = 10 ô). b) Sai (hộp địa chỉ hiển thị B4, còn thanh công thức hiển thị 500000). c) Sai (dữ liệu số mặc định căn thẳng lề phải). d) Đúng (dấu ##### xuất hiện do độ rộng cột quá hẹp)."
+        },
+        {
+            id: "p2_5",
+            stem: "Một nhóm học sinh lập bảng tính dự trù kinh phí tổ chức liên hoan cuối kì với cột B ghi Đơn giá, cột C ghi Số lượng, cột D ghi Thành tiền và cột E ghi Tiền thực trả (sau khi được giảm giá 8000 đồng mỗi mặt hàng). Xét việc lập công thức tính toán tại dòng số 5. Hãy đánh giá tính đúng sai của các nhận định sau:",
+            table: null,
+            items: [
+                { label: "a)", text: "Trong phần mềm bảng tính, kí hiệu phép chia là dấu gạch chéo (/) và phép lũy thừa là dấu mũ (^).", ans: true },
+                { label: "b)", text: "Công thức tính toán trong bảng tính có thể nhập trực tiếp các con số hoặc sử dụng địa chỉ của các ô tính.", ans: true },
+                { label: "c)", text: "Khi sao chép công thức =B5*C5 từ ô D5 xuống ô D8, địa chỉ các ô trong công thức sẽ không tự động thay đổi theo vị trí tương đối mới.", ans: false },
+                { label: "d)", text: "Tại ô E5, để tính số tiền thực trả của mặt hàng thứ nhất, nhóm học sinh nhập công thức =D5-8000 rồi sao chép xuống các dòng dưới.", ans: true }
+            ],
+            exp: "a) Đúng. b) Đúng. c) Sai (khi sao chép xuống D8, công thức tự động đổi thành =B8*C8). d) Đúng."
+        },
+        {
+            id: "p2_6",
+            stem: "Khoa ghi tiền tiêu vặt ba tuần vào trang tính như bảng dưới đây. Khoa nhập công thức =B2-C2 vào ô D2, sau đó sao chép công thức ở ô D2 xuống các ô D3, D4. Em hãy xét tính đúng sai của các nhận định sau:",
+            table: {
+                cols: ["A", "B", "C", "D"],
+                rows: [
+                    ["1", "Tuần", "Được cho", "Đã tiêu", "Còn lại"],
+                    ["2", "Tuần 1", "40000", "25000", "=B2-C2"],
+                    ["3", "Tuần 2", "45000", "30000", ""],
+                    ["4", "Tuần 3", "50000", "32000", ""]
+                ]
+            },
+            items: [
+                { label: "a)", text: "Nếu Khoa nhập B2-C2 (không có dấu =) vào ô D2 thì phần mềm vẫn thực hiện phép trừ.", ans: false },
+                { label: "b)", text: "Để tính tỉ lệ tiền đã tiêu, Khoa dùng kí hiệu / cho phép chia.", ans: true },
+                { label: "c)", text: "Sau khi sao chép, công thức trong ô D3 là =B2-C2.", ans: false },
+                { label: "d)", text: "Sau khi sao chép, ô D4 hiển thị kết quả 18000.", ans: true }
+            ],
+            exp: "a) Sai (không có dấu = thì phần mềm coi là văn bản). b) Đúng. c) Sai (công thức tại D3 là =B3-C3). d) Đúng (tại D4 là =B4-C4 = 50000 - 32000 = 18000)."
+        },
+        {
+            id: "p2_7",
+            stem: "Huấn luyện viên đội tuyển điền kinh sử dụng bảng tính để lưu kết quả chạy cự li 100m (tính bằng giây) của các vận động viên trong vùng dữ liệu từ ô D3 đến ô D10 (trong đó ô D6 ghi chữ \"Vắng mặt\"). Xét việc sử dụng các hàm trên vùng D3:D10. Hãy đánh giá tính đúng sai của các nhận định sau:",
+            table: null,
+            items: [
+                { label: "a)", text: "Hàm =MIN(D3:D10) dùng để tìm thời gian chạy ngắn nhất (thành tích tốt nhất) trong vùng dữ liệu.", ans: true },
+                { label: "b)", text: "Cú pháp chung của các hàm tính toán đơn giản trong bảng tính luôn có dạng =Tên_hàm(các_tham_số).", ans: true },
+                { label: "c)", text: "Khi thực hiện công thức =SUM(D3:D10), hàm sẽ không tính được kết quả vì trong vùng tính toán có chứa ô dữ liệu văn bản.", ans: false },
+                { label: "d)", text: "Để tính thời gian chạy trung bình của các vận động viên đã tham gia thi đấu, ta nhập công thức =AVERAGE(D3:D10).", ans: true }
+            ],
+            exp: "a) Đúng. b) Đúng. c) Sai (hàm SUM tự động bỏ qua ô văn bản \"Vắng mặt\" và vẫn tính tổng các ô số). d) Đúng (AVERAGE cũng bỏ qua ô văn bản)."
+        },
+        {
+            id: "p2_8",
+            stem: "Cô giáo nhập điểm kiểm tra của tổ 1 vào trang tính như bảng dưới đây; bạn Long vắng nên ô C5 ghi “vắng”. Em hãy xét tính đúng sai của các nhận định sau:",
+            table: {
+                cols: ["A", "B", "C"],
+                rows: [
+                    ["1", "STT", "Họ tên", "Điểm"],
+                    ["2", "1", "An", "9"],
+                    ["3", "2", "Bảo", "6"],
+                    ["4", "3", "Chi", "8"],
+                    ["5", "4", "Long", "vắng"],
+                    ["6", "5", "Mai", "7"],
+                    ["7", "6", "Nga", "5"]
+                ]
+            },
+            items: [
+                { label: "a)", text: "Hàm AVERAGE dùng để tính trung bình cộng các giá trị số.", ans: true },
+                { label: "b)", text: "Hàm COUNT dùng để tính tổng các giá trị số trong vùng dữ liệu.", ans: false },
+                { label: "c)", text: "Công thức =COUNT(C2:C7) cho kết quả là 5.", ans: true },
+                { label: "d)", text: "Công thức =AVERAGE(C2:C7) cho kết quả nhỏ hơn 6.", ans: false }
+            ],
+            exp: "a) Đúng. b) Sai (COUNT dùng để đếm số lượng ô chứa giá trị số, không phải tính tổng). c) Đúng (có 5 ô điểm số, bỏ qua ô C5). d) Sai ((9+6+8+7+5)/5 = 35/5 = 7, lớn hơn 6)."
+        }
+    ];
+
+    const RAW_PART_3 = [
+        {
+            id: "p3_1",
+            stem: "Theo em, tại sao mỗi học sinh cần phải ứng xử có văn hóa và tuân thủ các quy tắc an toàn khi tham gia giao tiếp trên mạng? Hãy nêu 02 hậu quả có thể xảy ra nếu một người thường xuyên sử dụng ngôn ngữ thiếu lịch sự, xúc phạm người khác trên mạng xã hội.",
+            table: null,
+            subQuestions: [
+                { label: "Câu trả lời của em:" }
+            ],
+            modelAnswer: `<strong>Hướng dẫn trả lời chuẩn:</strong><br>
+            - <strong>Lý do cần ứng xử có văn hóa và tuân thủ quy tắc an toàn:</strong> Giúp xây dựng môi trường mạng văn minh, lành mạnh; tôn trọng người khác và bảo vệ uy tín, danh dự của bản thân; đồng thời phòng tránh các nguy cơ bị lừa đảo, xâm phạm thông tin cá nhân hoặc bị bắt nạt qua mạng.<br>
+            - <strong>02 hậu quả khi thường xuyên dùng ngôn ngữ thiếu lịch sự, xúc phạm người khác:</strong><br>
+              1. Gây tổn thương tâm lý, xúc phạm danh dự nhân phẩm của người khác; làm rạn nứt các mối quan hệ bạn bè, cộng đồng.<br>
+              2. Bản thân bị mọi người xa lánh, đánh giá kém về đạo đức, bị khóa tài khoản hoặc có thể bị xử lý kỉ luật của nhà trường / xử phạt theo quy định của pháp luật.`
+        },
+        {
+            id: "p3_2",
+            stem: "Một bạn lớp 7A chụp lén ảnh bạn Hoà đang ngủ gật, ghép chữ chế giễu rồi đăng lên nhóm chat của lớp. Nhiều bạn thả biểu tượng cười và chia sẻ tiếp bức ảnh.",
+            table: null,
+            subQuestions: [
+                { label: "a) Việc làm của bạn đăng ảnh có phải là bắt nạt qua mạng không? Vì sao?" },
+                { label: "b) Vì sao các bạn thả biểu tượng cười, chia sẻ tiếp bức ảnh cũng là ứng xử chưa có văn hoá?" }
+            ],
+            modelAnswer: `<strong>Hướng dẫn trả lời chuẩn:</strong><br>
+            <strong>a)</strong> Có, đây là hành vi <strong>bắt nạt qua mạng</strong>. Vì bạn đó đã tự ý sử dụng hình ảnh cá nhân của bạn Hoà khi chưa được phép, kèm theo lời lẽ chế giễu đăng lên không gian mạng nhằm bôi nhọ, làm xấu hổ và gây tổn thương tinh thần cho bạn Hoà.<br>
+            <strong>b)</strong> Việc thả biểu tượng cười và chia sẻ tiếp bức ảnh là hành vi tiếp tay, cổ xúy cho cái xấu, làm hình ảnh nhạy cảm của bạn bị phát tán rộng hơn, khiến nạn nhân càng thêm xấu hổ và tổn thương sâu sắc hơn.`
+        },
+        {
+            id: "p3_3",
+            stem: "Quan sát bảng tính theo dõi Kết quả quyên góp sách giáo khoa cũ của khối 7 dưới đây:",
+            table: {
+                cols: ["A", "B", "C", "D", "E"],
+                rows: [
+                    ["1", "STT", "Lớp", "Số sách Toán", "Số sách Ngữ Văn", "Tổng số sách"],
+                    ["2", "1", "7A1", "24", "18", "?"],
+                    ["3", "2", "7A2", "30", "22", "?"],
+                    ["4", "3", "7A3", "19", "25", "?"]
+                ]
+            },
+            subQuestions: [
+                { label: "a) Em hãy viết công thức sử dụng địa chỉ ô tính để tính Tổng số sách quyên góp được của lớp 7A1 tại ô E2 (biết Tổng số sách = Số sách Toán + Số sách Ngữ văn)." },
+                { label: "b) Nếu thực hiện thao tác sao chép công thức từ ô E2 xuống ô E4 để tính cho lớp 7A3, công thức tại ô E4 sẽ tự động thay đổi như thế nào?" }
+            ],
+            modelAnswer: `<strong>Hướng dẫn trả lời chuẩn:</strong><br>
+            <strong>a)</strong> Công thức tại ô E2 là: <code>=C2+D2</code> (hoặc <code>=SUM(C2:D2)</code>).<br>
+            <strong>b)</strong> Khi sao chép công thức từ ô E2 xuống ô E4, địa chỉ hàng sẽ tự động tăng thêm 2 đơn vị theo vị trí tương đối mới, công thức tại ô E4 sẽ thành: <code>=C4+D4</code> (hoặc <code>=SUM(C4:D4)</code>).`
+        },
+        {
+            id: "p3_4",
+            stem: "Lớp 7B bán bánh ở hội chợ và ghi kết quả vào trang tính như bảng dưới đây (dùng cho Câu 4).<br>Dựa vào bảng tính trên:",
+            table: {
+                cols: ["A", "B", "C", "D"],
+                rows: [
+                    ["1", "Tên bánh", "Số lượng (cái)", "Giá bán (đồng)", "Thành tiền (đồng)"],
+                    ["2", "Bánh bò", "18", "20000", ""],
+                    ["3", "Bánh da lợn", "12", "25000", ""],
+                    ["4", "Bánh tét", "6", "60000", ""],
+                    ["5", "Bánh pía", "10", "45000", ""],
+                    ["6", "Bánh ít", "25", "15000", ""],
+                    ["7", "Tổng cộng", "", "", ""]
+                ]
+            },
+            subQuestions: [
+                { label: "a) Viết công thức tại ô D2 để tính thành tiền của bánh bò. Lớp nộp cho Ban tổ chức 5% thành tiền của mỗi loại bánh; viết công thức tại ô E2 để tính số tiền nộp của bánh bò và cho biết kết quả." },
+                { label: "b) Sau khi cột D đã có đủ thành tiền, bạn Hùng viết công thức =MAX(B2:B6) để tìm thành tiền lớn nhất trong 5 loại bánh. Công thức của Hùng đúng chưa? Vì sao?" }
+            ],
+            modelAnswer: `<strong>Hướng dẫn trả lời chuẩn:</strong><br>
+            <strong>a)</strong><br>
+            - Công thức tại ô D2 tính thành tiền bánh bò: <code>=B2*C2</code> (kết quả: 360000 đồng).<br>
+            - Công thức tại ô E2 tính số tiền nộp Ban tổ chức (5%): <code>=D2*5%</code> (hoặc <code>=D2*0.05</code>).<br>
+            - Kết quả tại ô E2 là: <code>18000</code> (đồng).<br>
+            <strong>b)</strong> Công thức của Hùng <strong>chưa đúng</strong>. Vì vùng <code>B2:B6</code> là cột <em>Số lượng (cái)</em> chứ không phải cột <em>Thành tiền (đồng)</em>. Để tìm thành tiền lớn nhất, Hùng phải sửa lại vùng dữ liệu thành cột D: <code>=MAX(D2:D6)</code>.`
+        },
+        {
+            id: "p3_5",
+            stem: "Quan sát bảng tính thống kê Lượng mưa trung bình (đơn vị: mm) của một địa phương trong 6 tháng đầu năm như sau:",
+            table: {
+                cols: ["A", "B", "C", "D", "E", "F", "G"],
+                rows: [
+                    ["1", "Tháng", "Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6"],
+                    ["2", "Lượng mưa (mm)", "25", "20", "40", "90", "150", "200"]
+                ]
+            },
+            subQuestions: [
+                { label: "a) Tại ô H2, em hãy viết công thức sử dụng hàm thích hợp để tính tổng lượng mưa của cả 6 tháng đầu năm." },
+                { label: "b) Tại ô I2 và ô J2, em hãy viết công thức sử dụng hàm thích hợp để tìm lượng mưa thấp nhất và lượng mưa cao nhất trong 6 tháng trên." }
+            ],
+            modelAnswer: `<strong>Hướng dẫn trả lời chuẩn:</strong><br>
+            <strong>a)</strong> Công thức tại ô H2 để tính tổng lượng mưa 6 tháng đầu năm: <code>=SUM(B2:G2)</code><br>
+            <strong>b)</strong><br>
+            - Công thức tại ô I2 để tìm lượng mưa thấp nhất: <code>=MIN(B2:G2)</code><br>
+            - Công thức tại ô J2 để tìm lượng mưa cao nhất: <code>=MAX(B2:G2)</code>`
+        }
+    ];
+
+    // =========================================================================
+    // STATE & THUẬT TOÁN XÁO TRỘN (FISHER-YATES SHUFFLE)
+    // =========================================================================
+    let currentPart1 = [];
+    let currentPart2 = [];
+    let currentPart3 = [];
+    let isSubmitted = false;
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function prepareQuizData() {
+        // 1. Trộn câu hỏi Phần I và tráo 4 đáp án A, B, C, D trong mỗi câu
+        currentPart1 = shuffleArray(RAW_PART_1).map((item) => {
+            const indexedOptions = item.options.map((text, idx) => ({
+                text,
+                isCorrect: idx === item.ans
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+            return {
+                ...item,
+                shuffledOptions
+            };
+        });
+
+        // 2. Trộn thứ tự câu hỏi Phần II (giữ nguyên bảng dữ liệu và 4 ý a, b, c, d)
+        currentPart2 = shuffleArray(RAW_PART_2);
+
+        // 3. Trộn thứ tự câu hỏi Phần III (giữ nguyên bảng dữ liệu và các ý nhỏ)
+        currentPart3 = shuffleArray(RAW_PART_3);
+    }
+
+    // =========================================================================
+    // RENDER GIAO DIỆN
+    // =========================================================================
+    function renderExcelTable(tableObj) {
+        if (!tableObj) return "";
+        let html = `<div class="excel-wrapper"><table class="excel-table"><thead><tr><th></th>`;
+        tableObj.cols.forEach(col => {
+            html += `<th>${col}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+        tableObj.rows.forEach(row => {
+            html += `<tr><td class="row-num">${row[0]}</td>`;
+            for (let i = 1; i < row.length; i++) {
+                html += `<td>${row[i]}</td>`;
+            }
+            html += `</tr>`;
+        });
+        html += `</tbody></table></div>`;
+        return html;
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById("quiz-content");
+        const nav1 = document.getElementById("nav-part1");
+        const nav2 = document.getElementById("nav-part2");
+        const nav3 = document.getElementById("nav-part3");
+
+        let html = "";
+        let nav1Html = "";
+        let nav2Html = "";
+        let nav3Html = "";
+
+        // --- PHẦN I ---
+        html += `
+            <div class="section-banner">
+                <h2>PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (30 câu)</h2>
+                <p>Em hãy chọn một phương án trả lời đúng nhất cho mỗi câu hỏi dưới đây.</p>
+            </div>
+        `;
+
+        const letters = ["A", "B", "C", "D"];
+        currentPart1.forEach((qItem, idx) => {
+            const qNum = idx + 1;
+            const domId = `card-p1-${idx}`;
+            nav1Html += `<button class="nav-btn" id="nav-p1-${idx}" onclick="scrollToCard('${domId}')">${qNum}</button>`;
+
+            html += `
+                <div class="q-card" id="${domId}">
+                    <div class="q-header"><span class="q-num">Câu ${qNum}</span> ${qItem.q}</div>
+                    <div class="options-grid">
+            `;
+            qItem.shuffledOptions.forEach((opt, optIdx) => {
+                html += `
+                    <label class="option-label" id="lbl-p1-${idx}-${optIdx}">
+                        <input type="radio" name="p1_${idx}" value="${optIdx}" onchange="onSelectP1(${idx}, ${optIdx})">
+                        <span><strong>${letters[optIdx]}.</strong> ${opt.text}</span>
+                    </label>
+                `;
+            });
+            html += `
+                    </div>
+                    <div class="explanation-box" id="exp-p1-${idx}">
+                        <strong>Giải thích:</strong> ${qItem.exp}
+                    </div>
+                </div>
+            `;
+        });
+
+        // --- PHẦN II ---
+        html += `
+            <div class="section-banner">
+                <h2>PHẦN II. TRẮC NGHIỆM ĐÚNG/SAI (8 câu)</h2>
+                <p>Trong mỗi ý a), b), c), d) ở mỗi câu, em hãy chọn Đúng hoặc Sai.</p>
+            </div>
+        `;
+
+        currentPart2.forEach((qItem, idx) => {
+            const qNum = idx + 1;
+            const domId = `card-p2-${idx}`;
+            nav2Html += `<button class="nav-btn" id="nav-p2-${idx}" onclick="scrollToCard('${domId}')">${qNum}</button>`;
+
+            html += `
+                <div class="q-card" id="${domId}">
+                    <div class="q-header"><span class="q-num">Câu ${qNum}</span> ${qItem.stem}</div>
+                    ${renderExcelTable(qItem.table)}
+                    <table class="tf-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 45px;">Ý</th>
+                                <th>Nhận định</th>
+                                <th style="width: 75px;">Đúng</th>
+                                <th style="width: 75px;">Sai</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            qItem.items.forEach((sub, subIdx) => {
+                html += `
+                    <tr id="row-p2-${idx}-${subIdx}">
+                        <td class="center"><strong>${sub.label}</strong></td>
+                        <td>${sub.text}</td>
+                        <td class="center">
+                            <input type="radio" name="p2_${idx}_${subIdx}" value="true" onchange="onSelectP2(${idx})">
+                        </td>
+                        <td class="center">
+                            <input type="radio" name="p2_${idx}_${subIdx}" value="false" onchange="onSelectP2(${idx})">
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `
+                        </tbody>
+                    </table>
+                    <div class="explanation-box" id="exp-p2-${idx}">
+                        <strong>Đáp án & Giải thích:</strong> ${qItem.exp}
+                    </div>
+                </div>
+            `;
+        });
+
+        // --- PHẦN III ---
+        html += `
+            <div class="section-banner">
+                <h2>PHẦN III. TỰ LUẬN (5 câu)</h2>
+                <p>Em hãy nhập câu trả lời ngắn gọn vào các ô bên dưới mỗi câu hỏi.</p>
+            </div>
+        `;
+
+        currentPart3.forEach((qItem, idx) => {
+            const qNum = idx + 1;
+            const domId = `card-p3-${idx}`;
+            nav3Html += `<button class="nav-btn" id="nav-p3-${idx}" onclick="scrollToCard('${domId}')">${qNum}</button>`;
+
+            html += `
+                <div class="q-card" id="${domId}">
+                    <div class="q-header"><span class="q-num">Câu ${qNum}</span> ${qItem.stem}</div>
+                    ${renderExcelTable(qItem.table)}
+            `;
+            qItem.subQuestions.forEach((sub, subIdx) => {
+                html += `
+                    <div class="essay-sub">
+                        <label for="txt-p3-${idx}-${subIdx}">${sub.label}</label>
+                        <textarea class="essay-input" id="txt-p3-${idx}-${subIdx}" placeholder="Nhập câu trả lời của em tại đây..." oninput="onInputP3(${idx})"></textarea>
+                    </div>
+                `;
+            });
+            html += `
+                    <div class="explanation-box" id="exp-p3-${idx}">
+                        ${qItem.modelAnswer}
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+        nav1.innerHTML = nav1Html;
+        nav2.innerHTML = nav2Html;
+        nav3.innerHTML = nav3Html;
+    }
+
+    // =========================================================================
+    // TƯƠNG TÁC NGƯỜI DÙNG & ĐIỀU HƯỚNG
+    // =========================================================================
+    function scrollToCard(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: "smooth" });
+        }
+    }
+
+    function onSelectP1(qIdx, optIdx) {
+        if (isSubmitted) return;
+        for (let i = 0; i < 4; i++) {
+            const lbl = document.getElementById(`lbl-p1-${qIdx}-${i}`);
+            if (lbl) lbl.classList.toggle("selected", i === optIdx);
+        }
+        document.getElementById(`nav-p1-${qIdx}`).classList.add("answered");
+    }
+
+    function onSelectP2(qIdx) {
+        if (isSubmitted) return;
+        let answeredCount = 0;
+        for (let s = 0; s < 4; s++) {
+            if (document.querySelector(`input[name="p2_${qIdx}_${s}"]:checked`)) {
+                answeredCount++;
+            }
+        }
+        if (answeredCount > 0) {
+            document.getElementById(`nav-p2-${qIdx}`).classList.add("answered");
+        }
+    }
+
+    function onInputP3(qIdx) {
+        if (isSubmitted) return;
+        const qItem = currentPart3[qIdx];
+        let hasText = false;
+        qItem.subQuestions.forEach((_, sIdx) => {
+            const val = document.getElementById(`txt-p3-${qIdx}-${sIdx}`).value.trim();
+            if (val.length > 0) hasText = true;
+        });
+        const navBtn = document.getElementById(`nav-p3-${qIdx}`);
+        if (hasText) {
+            navBtn.classList.add("answered");
+        } else {
+            navBtn.classList.remove("answered");
+        }
+    }
+
+    // =========================================================================
+    // NỘP BÀI & CHẤM ĐIỂM
+    // =========================================================================
+    function submitQuiz() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+
+        let p1Correct = 0;
+        let p2SubCorrect = 0;
+        const p2TotalSub = currentPart2.length * 4;
+
+        // Chấm Phần I
+        currentPart1.forEach((qItem, idx) => {
+            const selectedInput = document.querySelector(`input[name="p1_${idx}"]:checked`);
+            const chosenIdx = selectedInput ? parseInt(selectedInput.value, 10) : -1;
+            const navBtn = document.getElementById(`nav-p1-${idx}`);
+
+            qItem.shuffledOptions.forEach((opt, optIdx) => {
+                const lbl = document.getElementById(`lbl-p1-${idx}-${optIdx}`);
+                if (opt.isCorrect) {
+                    lbl.classList.add("correct-item");
+                } else if (optIdx === chosenIdx && !opt.isCorrect) {
+                    lbl.classList.add("wrong-item");
+                }
+            });
+
+            if (chosenIdx !== -1 && qItem.shuffledOptions[chosenIdx].isCorrect) {
+                p1Correct++;
+                navBtn.classList.add("nav-correct");
+            } else {
+                navBtn.classList.add("nav-wrong");
+            }
+
+            document.getElementById(`exp-p1-${idx}`).classList.add("show");
+        });
+
+        // Chấm Phần II
+        currentPart2.forEach((qItem, idx) => {
+            let allFourCorrect = true;
+            qItem.items.forEach((sub, subIdx) => {
+                const selectedInput = document.querySelector(`input[name="p2_${idx}_${subIdx}"]:checked`);
+                const rowEl = document.getElementById(`row-p2-${idx}-${subIdx}`);
+                if (selectedInput) {
+                    const userVal = selectedInput.value === "true";
+                    if (userVal === sub.ans) {
+                        p2SubCorrect++;
+                        rowEl.classList.add("correct-item");
+                    } else {
+                        allFourCorrect = false;
+                        rowEl.classList.add("wrong-item");
+                    }
+                } else {
+                    allFourCorrect = false;
+                    rowEl.classList.add("wrong-item");
+                }
+            });
+
+            const navBtn = document.getElementById(`nav-p2-${idx}`);
+            if (allFourCorrect) {
+                navBtn.classList.add("nav-correct");
+            } else {
+                navBtn.classList.add("nav-wrong");
+            }
+
+            document.getElementById(`exp-p2-${idx}`).classList.add("show");
+        });
+
+        // Hiển thị đáp án mẫu Phần III
+        currentPart3.forEach((_, idx) => {
+            document.getElementById(`exp-p3-${idx}`).classList.add("show");
+            const navBtn = document.getElementById(`nav-p3-${idx}`);
+            if (navBtn.classList.contains("answered")) {
+                navBtn.classList.add("nav-correct");
+            }
+        });
+
+        // Khóa toàn bộ input
+        document.querySelectorAll("input[type='radio'], textarea").forEach(el => {
+            el.disabled = true;
+        });
+
+        // Vô hiệu hóa nút nộp bài
+        document.getElementById("btn-submit-side").disabled = true;
+        document.getElementById("btn-submit-bottom").disabled = true;
+        document.getElementById("btn-submit-side").style.opacity = "0.6";
+        document.getElementById("btn-submit-bottom").style.opacity = "0.6";
+
+        // Hiển thị bảng tổng kết điểm
+        const scorePanel = document.getElementById("score-panel");
+        const scoreDetails = document.getElementById("score-details");
+        scoreDetails.innerHTML = `
+            <div class="score-badge">Phần I (Trắc nghiệm): <span style="color:#16a34a">${p1Correct}/${currentPart1.length} câu đúng</span></div>
+            <div class="score-badge">Phần II (Đúng/Sai): <span style="color:#16a34a">${p2SubCorrect}/${p2TotalSub} ý đúng</span></div>
+            <div class="score-badge">Phần III (Tự luận): <span style="color:#2563eb">Đã mở đáp án đối chiếu</span></div>
+        `;
+        scorePanel.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetAndShuffle() {
+        isSubmitted = false;
+        document.getElementById("score-panel").style.display = "none";
+        document.getElementById("btn-submit-side").disabled = false;
+        document.getElementById("btn-submit-bottom").disabled = false;
+        document.getElementById("btn-submit-side").style.opacity = "1";
+        document.getElementById("btn-submit-bottom").style.opacity = "1";
+
+        prepareQuizData();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Khởi chạy lần đầu khi mở trang
+    prepareQuizData();
+    renderQuiz();
+</script>
+</body>
+</html>
